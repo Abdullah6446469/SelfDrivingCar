@@ -1,13 +1,29 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Self-driving car - No libraries</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Driving Car Neural Simulation</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <canvas id="carCanvas"></canvas>
     <div id="verticalButtons">
-        <button onclick="save()">💾</button>
-        <button onclick="discard()">🗑️</button>
+        <div id="hudPanel">
+            <div><strong>Alive:</strong> <span id="aliveCount">100</span></div>
+            <div><strong>Best Dist:</strong> <span id="bestDistance">0</span></div>
+            <label for="mutationSelect"><strong>Mutation</strong></label>
+            <select id="mutationSelect" aria-label="Mutation rate">
+                <option value="0.05">0.05</option>
+                <option value="0.1" selected>0.10</option>
+                <option value="0.2">0.20</option>
+                <option value="0.3">0.30</option>
+            </select>
+        </div>
+        <button type="button" onclick="save()" title="Save best brain to localStorage">💾 Save</button>
+        <button type="button" onclick="discard()" title="Discard saved brain">🗑️ Reset</button>
+        <button type="button" id="pauseBtn" onclick="togglePause()" title="Pause or resume simulation">⏸️ Pause</button>
+        <button type="button" onclick="restartGeneration()" title="Spawn next generation from saved brain">🔄 Next Gen</button>
     </div>
     <canvas id="networkCanvas"></canvas>
     <script src="visualizer.js"></script>
